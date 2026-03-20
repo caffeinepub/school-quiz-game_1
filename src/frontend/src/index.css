@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Game palette – OKLCH raw L C H */
+    --game-orange: 0.72 0.17 55;
+    --game-blue: 0.62 0.14 240;
+    --game-teal: 0.68 0.09 205;
+    --game-chalk: 0.38 0.08 165;
+    --game-navy: 0.18 0.04 240;
+    --game-yellow: 0.87 0.15 90;
+    --game-red: 0.62 0.22 25;
+    --game-green: 0.63 0.12 158;
+    --game-light-bg: 0.97 0.02 220;
+
+    /* shadcn tokens */
+    --background: var(--game-light-bg);
+    --foreground: var(--game-navy);
+    --card: 1 0 0;
+    --card-foreground: var(--game-navy);
+    --popover: 1 0 0;
+    --popover-foreground: var(--game-navy);
+    --primary: var(--game-orange);
+    --primary-foreground: 1 0 0;
+    --secondary: var(--game-blue);
+    --secondary-foreground: 1 0 0;
+    --muted: 0.96 0.01 220;
+    --muted-foreground: 0.45 0.04 240;
+    --accent: var(--game-teal);
+    --accent-foreground: 1 0 0;
+    --destructive: var(--game-red);
+    --destructive-foreground: 1 0 0;
+    --border: 0.88 0.02 220;
+    --input: 0.92 0.02 220;
+    --ring: var(--game-orange);
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: var(--game-navy);
+    --sidebar-primary: var(--game-orange);
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: var(--game-light-bg);
+    --sidebar-accent-foreground: var(--game-navy);
+    --sidebar-border: 0.88 0.02 220;
+    --sidebar-ring: var(--game-orange);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-figtree;
+  }
+}
+
+/* String lights animation */
+@keyframes bulb-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.string-light {
+  animation: bulb-flicker 1.8s ease-in-out infinite;
+}
+.string-light:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.string-light:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.string-light:nth-child(4) {
+  animation-delay: 0.9s;
+}
+.string-light:nth-child(5) {
+  animation-delay: 1.2s;
+}
+.string-light:nth-child(6) {
+  animation-delay: 0.15s;
+}
+.string-light:nth-child(7) {
+  animation-delay: 0.45s;
+}
+.string-light:nth-child(8) {
+  animation-delay: 0.75s;
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bounce-in {
+  animation: bounce-in 0.4s ease-out forwards;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.72 0.17 55 / 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px oklch(0.72 0.17 55 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.72 0.17 55 / 0);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+.confetti {
+  animation: confetti-fall 1.5s ease-in forwards;
+}
